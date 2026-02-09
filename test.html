@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>💖 Pesan 💖</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+      font-family: "Comic Sans MS", cursive;
+      text-align: center;
+      padding: 40px;
+      color: #ff4d88;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 420px;
+      margin: auto;
+      box-shadow: 0 10px 25px rgba(255, 77, 136, 0.3);
+    }
+
+    .from {
+      font-size: 0.9em;
+      color: #ff85b3;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background: #ff4d88;
+      border: none;
+      border-radius: 25px;
+      padding: 12px 20px;
+      font-size: 1em;
+      color: white;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff1f6d;
+      transform: scale(1.1);
+    }
+
+    .gombal {
+      font-size: 1.2em;
+      margin-top: 20px;
+      min-height: 70px;
+    }
+
+    .signature {
+      margin-top: 25px;
+      font-size: 1em;
+      color: #ff4d88;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 4s linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-600px); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💗 Haii💗</h1>
+
+  <div class="card">
+    <div class="from">Pesan manis khusus buat kamu ✨</div>
+
+    <p>Klik tombolnya yaa 😳</p>
+
+    <button onclick="gombal()">💌 Gombalan dari Yuan</button>
+    <button onclick="tebarCinta()">💖 Tebar Cinta</button>
+
+    <div class="gombal" id="teksGombal"></div>
+
+    <div class="signature">
+      — dengan senyum kecil,<br>
+      <b>Yuan 💕</b>
+    </div>
+  </div>
+
+  <script>
+    const gombalan = [
+      "Kalau aku punya satu permintaan hari ini, aku cuma pengen kamu senyum 😄 — dari Yuan 💖",
+      "Kamu itu sederhana, tapi bikin hatiku ribet mikirin kamu 😳 — Yuan",
+      "Aku nggak jago gombal, tapi jujur… kamu bikin hariku lebih cerah 🌤️ — Yuan",
+      "Boleh nggak aku jadi alasan kamu buka HP hari ini? 😆 — dari Yuan 💌",
+      "Ini bukan gombalan, ini fakta: kamu manis 🍭 — Yuan 💕"
+    ];
+
+    function gombal() {
+      const random = Math.floor(Math.random() * gombalan.length);
+      document.getElementById("teksGombal").innerText = gombalan[random];
+    }
+
+    function tebarCinta() {
+      for (let i = 0; i < 15; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 4000);
+      }
+    }
+  </script>
+
+</body>
+</html>
